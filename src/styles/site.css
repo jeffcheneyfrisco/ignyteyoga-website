@@ -475,77 +475,52 @@ button.btn,
   margin: 0.15rem 0;
 }
 
-.bf-banner {
+.intro-banner {
   background: var(--accent);
   border-bottom-color: var(--ink);
 }
 
-.bf-banner-title,
-.bf-banner-dates {
-  display: block;
-}
-
-.bf-banner-dates {
-  font-weight: 400;
-}
-
-.bf-banner .gift-banner-inner p {
-  flex: 1 1 16rem;
-  min-width: 0;
-  max-width: 40rem;
-}
-
-.bf-banner .btn {
+.intro-banner .btn {
   background: white;
   color: var(--accent) !important;
 }
 
-.bf-banner .btn:hover {
+.intro-banner .btn:hover {
   background: var(--ink);
   color: white !important;
 }
 
-.bf-noscript {
-  margin: 0.35rem 0 0;
+.intro-noscript {
+  max-width: var(--content);
+  margin: 0.35rem auto 0;
   font-size: 0.92rem;
   font-weight: 400;
   line-height: 1.45;
+  text-align: center;
 }
 
-.bf-hero {
-  background: #000;
-}
-
-.bf-hero img {
-  width: 100%;
-}
-
-.bf-dates {
+.intro-dates {
   font-weight: 600;
 }
 
-.bf-offers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem;
-  margin-top: 0.5rem;
-}
-
-.bf-offer {
+.intro-offer {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 32rem;
+  margin: 1.25rem auto 1.5rem;
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
   padding: 1.35rem 1.25rem 1.4rem;
   background: var(--paper);
+  text-align: left;
 }
 
-.bf-offer h2 {
+.intro-offer h2 {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
 }
 
-.bf-kicker {
+.intro-kicker {
   margin: 0 0 0.35rem;
   color: var(--accent);
   font-size: 0.78rem;
@@ -554,7 +529,7 @@ button.btn,
   text-transform: uppercase;
 }
 
-.bf-price {
+.intro-price {
   margin: 0.15rem 0 0.35rem;
   font-family: "Mirza", "Palatino Linotype", Palatino, serif;
   font-size: clamp(2.4rem, 4vw, 3.2rem);
@@ -562,46 +537,12 @@ button.btn,
   color: var(--accent);
 }
 
-.bf-price-second {
-  margin-top: 0;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-}
-
-.bf-detail {
+.intro-detail {
   flex: 1;
 }
 
-.bf-offer .btn {
+.intro-offer .btn {
   margin-top: 1rem;
-}
-
-.bf-figures {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.2rem;
-  align-items: start;
-  margin-top: 2.5rem;
-}
-
-.bf-figures figure {
-  margin: 0;
-}
-
-.bf-figures:has(figure[hidden]) {
-  grid-template-columns: minmax(0, 32rem);
-  justify-content: center;
-}
-
-.bf-callout {
-  margin: 0 auto 1.5rem;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  padding: 1.2rem 1.3rem 0.4rem;
-  text-align: center;
-}
-
-.bf-callout h2 {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
 }
 
 @media (max-width: 700px) {
@@ -613,15 +554,9 @@ button.btn,
     flex-direction: column;
   }
 
-  .bf-offer .btn,
-  .bf-callout .btn {
+  .intro-offer .btn {
     width: 100%;
     text-align: center;
-  }
-
-  .bf-banner .gift-banner-inner p {
-    flex: 0 1 auto;
-    max-width: none;
   }
 }
 
@@ -1571,9 +1506,7 @@ blockquote footer {
   .class-groups,
   .adventures,
   .lake-media,
-  .event-list,
-  .bf-offers,
-  .bf-figures {
+  .event-list {
     grid-template-columns: 1fr;
   }
 

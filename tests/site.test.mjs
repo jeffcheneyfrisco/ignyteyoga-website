@@ -643,81 +643,61 @@ test("static build and SEO check", () => {
   assert.doesNotMatch(rates.match(/<nav id="site-nav"[\s\S]*?<\/nav>/)[0], /gift-cards|Gift Cards/);
   assert.match(readFileSync("dist/sitemap.xml", "utf8"), /<loc>https:\/\/ignyteyoga\.com\/gift-cards\/<\/loc>/);
 
-  assert.match(readFileSync("src/pages/index.html", "utf8"), /<!-- include:black-friday-banner -->/);
-  assert.match(readFileSync("src/promos.mjs", "utf8"), /export const BLACK_FRIDAY_HOME_BANNER = true/);
-  assert.match(home, /class="gift-banner bf-banner"/);
-  assert.match(home, /<strong class="bf-banner-title">Black Friday at Ignyte<\/strong>/);
-  assert.match(home, /Sale Fri Nov 27 - Mon Nov 30 · Includes gift card bonus/);
-  assert.match(home, /href="\/black-friday\/">Shop Black Friday Specials<\/a>/);
-  assert.match(home, /data-show-until="2026-12-01T00:00:00-06:00"/);
-  assert.match(home, /data-show-from="2026-12-01T00:00:00-06:00" data-show-until="2027-01-01T00:00:00-06:00" hidden/);
-  assert.match(home, /Special Intro Month \$110/);
-  assert.match(home, /New clients · Through Dec 31/);
-  assert.match(home, /href="\/black-friday\/#special-intro-month">Shop the Special Intro Month<\/a>/);
-  assert.match(home, /src="\/scripts\/black-friday\.js"/);
-  const bannerAt = home.indexOf('class="gift-banner bf-banner"');
+  assert.equal(existsSync("src/promos.mjs"), false);
+  assert.equal(existsSync("src/partials/black-friday-banner.html"), false);
+  assert.equal(existsSync("src/pages/black-friday.html"), false);
+  assert.match(home, /class="gift-banner intro-banner"/);
+  assert.match(home, /Special Intro Month \$110 · New clients · Through Dec 31/);
+  assert.match(home, /data-show-until="2027-01-01T00:00:00-06:00"/);
+  assert.match(home, /href="\/special-intro\/#special-intro-month">Shop the Special Intro Month<\/a>/);
+  assert.match(home, /src="\/scripts\/intro\.js"/);
+  assert.doesNotMatch(home, /data-show-until="2026-12-01T00:00:00-06:00"/);
+  const bannerAt = home.indexOf('class="gift-banner intro-banner"');
   const holidayAt = home.indexOf('aria-label="Holiday gift cards"');
   assert.ok(headerAt < bannerAt && bannerAt < holidayAt && holidayAt < heroAt);
 
-  assert.equal(existsSync("dist/black-friday/index.html"), true);
-  const specials = readFileSync("dist/black-friday/index.html", "utf8");
-  assert.match(specials, /<title>Black Friday \| Hot Yoga Frisco \| Ignyte Yoga<\/title>/);
-  assert.match(specials, /<h1>Black Friday at Ignyte<\/h1>/);
-  assert.match(specials, /The \$110 Special Intro Month for new clients runs through Thu Dec 31\./);
-  assert.match(specials, /Grab yours in the Mindbody app or at the front desk\./);
-  assert.match(specials, /The studio is closed Thanksgiving, Thursday, Nov 26\./);
-  assert.match(specials, /This offer has ended\./);
-  assert.match(specials, /href="\/rates\/">See current rates<\/a>/);
-  assert.match(specials, /href="\/">Back to the home page<\/a>/);
-  const offerOrder = ["Special Intro Month", "6-Month Unlimited", "Annual Unlimited", "10-Class Pack + 3 Free", "20-Class Pack + 5 Free", "Gift Card Bonus"];
-  let offerCursor = 0;
-  for (const name of offerOrder) {
-    const at = specials.indexOf(`<h2>${name}</h2>`, offerCursor);
-    assert.ok(at > offerCursor, name);
-    offerCursor = at;
-  }
-  assert.match(specials, /id="special-intro-month" data-show-until="2027-01-01T00:00:00-06:00"/);
-  assert.match(specials, /<p class="bf-price">\$110<\/p>/);
-  assert.match(specials, /\$110 for 30 days unlimited \(save \$80 vs \$190 month-to-month\)\. Runs Fri Nov 27 through Thu Dec 31\./);
-  assert.doesNotMatch(specials, /<p class="bf-price">\$90<\/p>/);
-  assert.doesNotMatch(specials, /save \$100\./);
+  assert.equal(existsSync("dist/black-friday/index.html"), false);
+  assert.equal(existsSync("dist/special-intro/index.html"), true);
+  const intro = readFileSync("dist/special-intro/index.html", "utf8");
+  assert.match(intro, /<title>Special Intro Month \| Hot Yoga Frisco \| Ignyte Yoga<\/title>/);
+  assert.match(intro, /<h1>Special Intro Month<\/h1>/);
+  assert.match(intro, /\$110 for 30 days unlimited, for new clients\. Save \$80 versus the regular \$190 month-to-month\. Through Thu Dec 31, 2026\./);
+  assert.match(intro, /Grab yours in the Mindbody app or at the front desk\./);
+  assert.match(intro, /This offer has ended\./);
+  assert.match(intro, /href="\/rates\/">See current rates<\/a>/);
+  assert.match(intro, /href="\/">Back to the home page<\/a>/);
+  assert.match(intro, /id="special-intro-month"/);
+  assert.match(intro, /<p class="intro-price">\$110<\/p>/);
+  assert.match(intro, /\$110 for 30 days unlimited \(save \$80 vs \$190 month-to-month\)\. Through Thu Dec 31, 2026\./);
+  assert.match(intro, /data-show-until="2027-01-01T00:00:00-06:00"/);
+  assert.doesNotMatch(intro, /<p class="intro-price">\$90<\/p>/);
   assert.match(rates, /Monthly: \$90 \(3-month commitment\)/);
-  assert.match(specials, /po_11Lfu6UU5eS1EZJkS/);
-  assert.match(specials, /Regular \$875, save \$76\. \$133\.17\/mo\./);
-  assert.match(specials, /Regular \$1,700, save \$200\. \$125\/mo\./);
-  assert.match(specials, /\$220 for 13 classes\. Save \$66\. \$16\.92\/class\. Use within 180 days of purchase\./);
-  assert.match(specials, /\$400 for 25 classes\. Save \$100\. \$16\/class\. Use within 180 days of purchase\./);
-  assert.match(specials, /Buy a \$100 gift card, get a \$20 bonus credit\. Buy \$200, get a \$50 bonus credit\. Bonus credit added to your account, good Jan 1 – Mar 31, 2027\./);
+  assert.match(rates, /6 months of classes: \$875/);
+  assert.match(rates, /1 year of yoga: \$1,700/);
+  assert.match(rates, /10 class pack: \$220 \(valid for 120 days\)/);
+  assert.match(rates, /20 class pack: \$400 \(valid for 120 days\)/);
+  assert.match(rates, /1 month: \$109/);
+  assert.match(rates, /10 class pack: \$120/);
+  assert.match(rates, /20 class pack: \$225/);
   const pricing = "https://go.mindbodyonline.com/book/app/pricing/bus_11Lfu6UU5eS1EiQoY";
-  for (const id of ["po_11Lfu6UU5eS1EZJkS", "po_11Lfu6UU5eS1EZJmT", "po_11Lfu6UU5eS1EZJnU", "po_11Lfu6UU5eS1EZJoV", "po_11Lfu6UU5eS1EZJpW"]) {
-    assert.match(specials, new RegExp(`href="${pricing}/${id}" target="_blank" rel="noopener"`));
+  assert.match(intro, new RegExp(`href="${pricing}/po_11Lfu6UU5eS1EZJkS" target="_blank" rel="noopener"`));
+  for (const id of ["po_11Lfu6UU5eS1EZJmT", "po_11Lfu6UU5eS1EZJnU", "po_11Lfu6UU5eS1EZJoV", "po_11Lfu6UU5eS1EZJpW"]) {
+    assert.doesNotMatch(intro, new RegExp(id));
   }
-  assert.match(specials, /href="https:\/\/clients\.mindbodyonline\.com\/classic\/ws\?studioid=44816&amp;stype=42" target="_blank" rel="noopener">Buy a gift card<\/a>/);
-  assert.match(specials, /\/media\/black-friday-header-480\.webp 480w/);
-  assert.match(specials, /\/media\/black-friday-header-1200\.webp 1200w/);
-  assert.match(specials, /alt="Ignyte Yoga Black Friday specials banner\./);
-  assert.match(specials, /\$110 Special Intro Month for new clients runs Friday November 27 through Thursday December 31/);
-  assert.match(specials, /\/media\/black-friday-intro-480\.webp 480w/);
-  assert.match(specials, /\/media\/black-friday-intro-1080\.webp 1080w/);
-  assert.match(specials, /sizes="100vw"/);
-  assert.match(specials, /fetchpriority="high"/);
-  assert.match(specials, /data-show-until="2026-12-01T00:00:00-06:00"[\s\S]*black-friday-offers-/);
-  assert.match(specials, /\/media\/black-friday-offers-480\.webp 480w/);
-  assert.match(specials, /\/media\/black-friday-offers-1080\.webp 1080w/);
-  assert.match(specials, /\/media\/black-friday-gift-card-480\.webp 480w/);
-  assert.match(specials, /\/media\/black-friday-gift-card-1080\.webp 1080w/);
-  assert.equal(existsSync("dist/scripts/black-friday.js"), true);
+  assert.equal(existsSync("dist/scripts/black-friday.js"), false);
+  assert.equal(existsSync("dist/scripts/intro.js"), true);
   assert.equal(existsSync("dist/scripts/promo-windows.js"), true);
-  assert.match(readFileSync("dist/sitemap.xml", "utf8"), /<loc>https:\/\/ignyteyoga\.com\/black-friday\/<\/loc>/);
-  assert.match(rates, /href="\/black-friday\/">Shop Black Friday Specials<\/a>/);
-  assert.match(rates, /Sale Fri Nov 27 - Mon Nov 30 · Includes gift card bonus\. Special Intro Month through Dec 31\./);
-  assert.match(rates, /Special Intro Month \$110 · New clients · Through Dec 31\./);
-  assert.match(gifts, /Black Friday bonus through Mon Nov 30/);
-  assert.match(gifts, /good Jan 1 – Mar 31, 2027/);
-  assert.match(gifts, /href="\/black-friday\/#gift-card-bonus">See the gift card bonus<\/a>/);
-  for (const file of ["dist/index.html", "dist/black-friday/index.html", "dist/rates/index.html", "dist/gift-cards/index.html"]) {
+  const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+  assert.match(sitemap, /<loc>https:\/\/ignyteyoga\.com\/special-intro\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /black-friday/);
+  assert.match(netlify, /from = "\/black-friday\/"\n  to = "\/special-intro\/"\n  status = 301\n  force = true/);
+  assert.doesNotMatch(rates, /black-friday|Black Friday|\$799|\$1,500/);
+  assert.doesNotMatch(gifts, /Black Friday|bonus credit|black-friday|BF26/);
+  assert.doesNotMatch(readFileSync("dist/new-here/index.html", "utf8"), /Black Friday|\$799|\$1,500|black-friday|BF26/);
+  for (const file of ["dist/index.html", "dist/special-intro/index.html", "dist/rates/index.html", "dist/gift-cards/index.html"]) {
     const html = readFileSync(file, "utf8");
     assert.doesNotMatch(html, /Dec 24|December 24/, file);
+    assert.doesNotMatch(html, /Black Friday|black-friday|BF26|\$799|\$1,500/, file);
   }
 });
 
@@ -841,64 +821,43 @@ function promoMatches(node, selector) {
   });
 }
 
-function blackFridaySample() {
-  const saleUntil = "2026-12-01T00:00:00-06:00";
+function introSample() {
   const introUntil = "2027-01-01T00:00:00-06:00";
-  const salePanel = promoNode({ "data-show-until": saleUntil });
-  const introPanel = promoNode({ "data-show-from": saleUntil, "data-show-until": introUntil, hidden: "" });
-  const banner = promoNode({ "data-promo": "black-friday" }, [salePanel, introPanel]);
-  const saleOffer = promoNode({ "data-show-until": saleUntil });
-  const intro = promoNode({ "data-show-until": introUntil });
-  const live = promoNode({ "data-bf-live": "" }, [saleOffer, intro]);
-  const ended = promoNode({ "data-bf-ended": "", hidden: "" });
-  const page = promoNode({ "data-bf-page": "" }, [live, ended]);
-  return { root: promoNode({}, [banner, page]), salePanel, introPanel, banner, saleOffer, intro, live, ended };
+  const panel = promoNode({ "data-show-until": introUntil });
+  const banner = promoNode({ "data-promo": "intro" }, [panel]);
+  const offer = promoNode({ "data-show-until": introUntil });
+  const live = promoNode({ "data-promo-live": "" }, [offer]);
+  const ended = promoNode({ "data-promo-ended": "", hidden: "" });
+  const page = promoNode({ "data-promo-page": "" }, [live, ended]);
+  return { root: promoNode({}, [banner, page]), panel, banner, offer, live, ended };
 }
 
-test("black friday windows follow America/Chicago", () => {
-  const saleUntil = new Date("2026-12-01T00:00:00-06:00");
+test("intro month window follows America/Chicago", () => {
   const introUntil = new Date("2027-01-01T00:00:00-06:00");
-  assert.equal(isPromoOpen(new Date("2026-11-30T23:59:59-06:00"), null, saleUntil), true);
-  assert.equal(isPromoOpen(new Date("2026-12-01T00:00:00-06:00"), null, saleUntil), false);
   assert.equal(isPromoOpen(new Date("2026-12-31T23:59:59-06:00"), null, introUntil), true);
   assert.equal(isPromoOpen(new Date("2027-01-01T00:00:00-06:00"), null, introUntil), false);
 
-  assert.equal(previewInstant("2026-11-28").toISOString(), "2026-11-28T18:00:00.000Z");
-  assert.equal(previewInstant("2026-12-01").toISOString(), "2026-12-01T18:00:00.000Z");
   assert.equal(previewInstant("2026-12-31").toISOString(), "2026-12-31T18:00:00.000Z");
   assert.equal(previewInstant("2027-01-01").toISOString(), "2027-01-01T18:00:00.000Z");
   assert.equal(previewInstant("nope"), null);
-  const realNow = new Date("2026-11-24T18:00:00Z");
+  const realNow = new Date("2026-12-15T18:00:00Z");
   assert.equal(promoNow("?bfdate=nope", realNow), realNow);
 
-  const during = blackFridaySample();
-  applyPromoWindows(during.root, promoNow("?bfdate=2026-11-28", realNow));
-  assert.equal(during.salePanel.hidden, false);
-  assert.equal(during.introPanel.hidden, true);
-  assert.equal(during.banner.hidden, false);
-  assert.equal(during.saleOffer.hidden, false);
-  assert.equal(during.intro.hidden, false);
-  assert.equal(during.live.hidden, false);
-  assert.equal(during.ended.hidden, true);
-
   for (const day of ["2026-12-01", "2026-12-31"]) {
-    const introOnly = blackFridaySample();
-    applyPromoWindows(introOnly.root, promoNow(`?bfdate=${day}`, realNow));
-    assert.equal(introOnly.salePanel.hidden, true, day);
-    assert.equal(introOnly.introPanel.hidden, false, day);
-    assert.equal(introOnly.banner.hidden, false, day);
-    assert.equal(introOnly.saleOffer.hidden, true, day);
-    assert.equal(introOnly.intro.hidden, false, day);
-    assert.equal(introOnly.live.hidden, false, day);
-    assert.equal(introOnly.ended.hidden, true, day);
+    const open = introSample();
+    applyPromoWindows(open.root, promoNow(`?bfdate=${day}`, realNow));
+    assert.equal(open.panel.hidden, false, day);
+    assert.equal(open.banner.hidden, false, day);
+    assert.equal(open.offer.hidden, false, day);
+    assert.equal(open.live.hidden, false, day);
+    assert.equal(open.ended.hidden, true, day);
   }
 
-  const ended = blackFridaySample();
+  const ended = introSample();
   applyPromoWindows(ended.root, promoNow("?bfdate=2027-01-01", realNow));
-  assert.equal(ended.salePanel.hidden, true);
-  assert.equal(ended.introPanel.hidden, true);
+  assert.equal(ended.panel.hidden, true);
   assert.equal(ended.banner.hidden, true);
-  assert.equal(ended.intro.hidden, true);
+  assert.equal(ended.offer.hidden, true);
   assert.equal(ended.live.hidden, true);
   assert.equal(ended.ended.hidden, false);
 });

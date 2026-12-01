@@ -65,14 +65,14 @@ export function applyPromoWindows(root, now) {
     setHidden(node, !open);
   }
 
-  for (const banner of root.querySelectorAll("[data-promo='black-friday']")) {
+  for (const banner of root.querySelectorAll("[data-promo]")) {
     const panels = [...banner.querySelectorAll(TIMED)];
     if (panels.length) setHidden(banner, panels.every((panel) => panel.hidden));
   }
 
-  for (const page of root.querySelectorAll("[data-bf-page]")) {
-    const live = page.querySelector("[data-bf-live]");
-    const ended = page.querySelector("[data-bf-ended]");
+  for (const page of root.querySelectorAll("[data-promo-page]")) {
+    const live = page.querySelector("[data-promo-live]");
+    const ended = page.querySelector("[data-promo-ended]");
     if (!live || !ended) continue;
     const panels = [...live.querySelectorAll(TIMED)];
     const anyOpen = panels.some((panel) => !panel.hidden);
