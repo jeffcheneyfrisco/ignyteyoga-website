@@ -171,6 +171,8 @@ test("static build and SEO check", () => {
   const netlify = readFileSync("netlify.toml", "utf8");
   assert.match(netlify, /function = "schedule-staff"/);
   assert.match(netlify, /pattern = "\^\/book\/\.\*"/);
+  assert.match(staffStyle, /export function mindbodyRedirectUrl/);
+  assert.match(staffStyle, /status: 302/);
   assert.doesNotMatch(netlify, /go\.mindbodyonline\.com\/book\/:splat/);
   assert.match(netlify, /frame-src 'self'/);
   assert.match(netlify, /from = "\/home-original\/"\n  to = "\/"\n  status = 301\n  force = true/);
@@ -899,4 +901,16 @@ test("black friday windows follow America/Chicago", () => {
   assert.equal(ended.intro.hidden, true);
   assert.equal(ended.live.hidden, true);
   assert.equal(ended.ended.hidden, false);
+});
+
+test("Mindbody booking links from the proxied schedule go to Mindbody", async () => {
+  const { mindbodyRedirectUrl } = await import("../netlify/edge-functions/schedule-staff.js");
+  const launch = "/book/cart-launch/44816?launch=%7B%22item%22%3A%7B%22type%22%3A%22class%22%7D%7D&context=BRANDED";
+  assert.equal(mindbodyRedirectUrl(`https://ignyteyoga.com${launch}`), `https://go.mindbodyonline.com${launch}`);
+  assert.equal(mindbodyRedirectUrl("https://ignyteyoga.com/book/auth/otp/44816?context=BRANDED"), "https://go.mindbodyonline.com/book/auth/otp/44816?context=BRANDED");
+  assert.equal(mindbodyRedirectUrl("https://ignyteyoga.com/book/widgets/schedules/view/ce771257310/schedule"), null);
+  assert.equal(mindbodyRedirectUrl("https://ignyteyoga.com/book/_next/static/chunks/main.js"), null);
+  assert.equal(mindbodyRedirectUrl("https://ignyteyoga.com/book/mp/events"), null);
+  assert.equal(mindbodyRedirectUrl("https://ignyteyoga.com/schedule/"), null);
+  assert.equal(new URL(mindbodyRedirectUrl("https://ignyteyoga.com/book/x?next=https://evil.example")).origin, "https://go.mindbodyonline.com");
 });

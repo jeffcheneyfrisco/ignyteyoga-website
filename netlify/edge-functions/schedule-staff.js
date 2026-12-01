@@ -76,8 +76,26 @@ function allowedBookPath(pathname) {
     || pathname.startsWith("/book/mp/");
 }
 
+// Every other /book/ page belongs to Mindbody's own booking flow. Because the schedule is
+// served from this domain, the widget's relative links (for example RESERVE SPOT, which
+// opens /book/cart-launch/44816?launch=...) land here. Send those visitors to the same
+// path on Mindbody's host so booking continues there. The target origin is fixed, so this
+// cannot redirect anywhere other than go.mindbodyonline.com.
+export function mindbodyRedirectUrl(requestUrl) {
+  const incoming = new URL(requestUrl);
+  if (!incoming.pathname.startsWith("/book/") || allowedBookPath(incoming.pathname)) return null;
+  return new URL(incoming.pathname + incoming.search, UPSTREAM_ORIGIN).toString();
+}
+
 export default async (request) => {
   const incoming = new URL(request.url);
+  const redirectTo = mindbodyRedirectUrl(request.url);
+  if (redirectTo && (request.method === "GET" || request.method === "HEAD")) {
+    return new Response(null, {
+      status: 302,
+      headers: { location: redirectTo, "cache-control": "no-store" },
+    });
+  }
   if (!allowedBookPath(incoming.pathname)) {
     return new Response("Not found", {
       status: 404,
