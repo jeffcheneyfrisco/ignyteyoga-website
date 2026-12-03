@@ -274,13 +274,8 @@ function preloadImage(emitted) {
 async function expandIncludes(html) {
   const names = [...html.matchAll(/<!--\s*include:([a-z0-9-]+)\s*-->/g)].map((match) => match[1]);
   if (!names.length) return html;
-  const { BLACK_FRIDAY_HOME_BANNER } = await import("../src/promos.mjs");
   const partials = new Map();
   for (const name of new Set(names)) {
-    if (name === "black-friday-banner" && !BLACK_FRIDAY_HOME_BANNER) {
-      partials.set(name, "");
-      continue;
-    }
     const partialPath = path.join(srcDir, "partials", `${name}.html`);
     try {
       partials.set(name, (await readFile(partialPath, "utf8")).trim());

@@ -42,7 +42,20 @@
 </head>
 <body>
 <main>
-  <!-- include:black-friday-banner -->
+  <!--
+    Special Intro Month home banner. Hides after Thu Dec 31, 2026, 11:59 PM America/Chicago.
+    Preview with ?bfdate=2026-12-31 and ?bfdate=2027-01-01.
+  -->
+  <section class="gift-banner intro-banner" data-promo="intro" aria-label="Special Intro Month">
+    <div class="gift-banner-inner" data-show-until="2027-01-01T00:00:00-06:00">
+      <p>Special Intro Month $110 · New clients · Through Dec 31</p>
+      <a class="btn" href="/special-intro/#special-intro-month">Shop the Special Intro Month</a>
+    </div>
+    <noscript>
+      <p class="intro-noscript">The $110 Special Intro Month for new clients runs through Thursday, December 31, 2026, 11:59 PM Central. This banner stays up when JavaScript is off.</p>
+    </noscript>
+  </section>
+  <script type="module" src="/scripts/intro.js"></script>
   <section class="gift-banner" aria-label="Holiday gift cards">
     <div class="gift-banner-inner">
       <p>Give the gift of wellness this holiday season.</p>

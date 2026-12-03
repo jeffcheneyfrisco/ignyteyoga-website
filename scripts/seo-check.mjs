@@ -149,6 +149,7 @@ for (const banned of [
   "https://ignyteyoga.com/blog/summer-retreat-96jbz/",
   "https://ignyteyoga.com/blog/soul-gph5c/",
   "https://ignyteyoga.com/blog/yoga-wyy9d/",
+  "https://ignyteyoga.com/black-friday/",
 ]) {
   if (sitemap.includes(`<loc>${banned}</loc>`)) fail(`sitemap still lists ${banned}`);
 }

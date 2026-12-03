@@ -700,3 +700,16 @@
   to = "/classes/strength/"
   status = 301
   force = true
+
+# The 2026 sale page is retired. The Special Intro Month lives at /special-intro/.
+[[redirects]]
+  from = "/black-friday"
+  to = "/special-intro/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/black-friday/"
+  to = "/special-intro/"
+  status = 301
+  force = true
