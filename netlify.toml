@@ -677,6 +677,19 @@
   status = 301
   force = true
 
+# STRENGTH45 | LOWER BODY is retired. Upper Body and Total Body stay.
+[[redirects]]
+  from = "/classes/strength45-lower-body"
+  to = "/classes/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/classes/strength45-lower-body/"
+  to = "/classes/"
+  status = 301
+  force = true
+
 # STRENGTH AND FLO is retired. The 60-minute class is STRENGTH.
 [[redirects]]
   from = "/classes/strength-and-flo"
