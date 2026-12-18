@@ -235,7 +235,7 @@ function localBusinessScript(canonical) {
     "@type": ["ExerciseGym", "LocalBusiness"],
     name: "Ignyte Yoga",
     url: canonical,
-    telephone: "+1-469-536-2540",
+    telephone: "+1-254-744-9139",
     email: "hello@ignyteyoga.com",
     address: {
       "@type": "PostalAddress",

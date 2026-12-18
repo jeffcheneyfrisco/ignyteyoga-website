@@ -101,9 +101,9 @@ test("static build and SEO check", () => {
 
   const teachers = readFileSync("dist/ourteam/index.html", "utf8");
   assert.match(teachers, /Christie must confirm this roster/);
-  assert.match(teachers, /Christie Cheney, Studio Manager/);
+  assert.match(teachers, /Christie Cheney, Studio Owner/);
   assert.doesNotMatch(teachers, /Christie Cheney, Owner|Christie Cheney, owner/);
-  assert.match(teachers, /"jobTitle": "Studio Manager"|jobTitle":"Studio Manager"/);
+  assert.match(teachers, /"jobTitle": "Studio Owner"|jobTitle":"Studio Owner"/);
   for (const name of ["Katie", "Andrea", "Julia", "Lauren", "Keya", "Carah", "Danielle"]) {
     assert.equal((teachers.match(new RegExp(`<figcaption>${name}</figcaption>`, "g")) || []).length, 1, name);
   }
@@ -155,7 +155,7 @@ test("static build and SEO check", () => {
   assert.doesNotMatch(home, /PowerHIIT45/);
   assert.doesNotMatch(home, /Journal of the American College of Cardiology/);
   assert.match(home, /class="mobile-bar"/);
-  assert.match(home, /tel:\+14695362540/);
+  assert.match(home, /tel:\+12547449139/);
   assert.match(home, /maps\/dir\/\?api=1/);
   assert.doesNotMatch(home, /lorem ipsum/i);
   assert.doesNotMatch(home, /acuity/i);
@@ -366,7 +366,7 @@ test("static build and SEO check", () => {
   assert.match(readFileSync("dist/about/index.html", "utf8"), /href="\/schedule\/">Book a class/);
   assert.doesNotMatch(readFileSync("dist/about/index.html", "utf8"), /make the world<br>a brighter place|Grateful for this space\.|Home grown yoga|A message from our owner|Christie at Ignyte Yoga/);
   assert.doesNotMatch(home, /Christie Cheney Bone/);
-  assert.match(home, /"name": "Christie Cheney", "jobTitle": "Studio Manager"/);
+  assert.match(home, /"name": "Christie Cheney", "jobTitle": "Studio Owner"/);
   assert.doesNotMatch(home, /Christie Cheney, Owner/);
   assert.match(home, /What’s your why\?<\/p>\s*<svg class="owner-signature"[^>]*aria-label="Christie Cheney signature"/);
   assert.match(home, /<title>Christie Cheney signature<\/title>/);

@@ -32,7 +32,7 @@ Christie is also the Founder of Younity Wellness Center, a practice based in Fri
 
 hello@ignyteyoga.com
 12021 Dallas Parkway Suite #300, Frisco, Texas 75034
-469.536.2540
+254-744-9139
 
 ## Images on the page
 
