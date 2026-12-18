@@ -37,7 +37,7 @@ To learn more about what to bring, when to come, and the polite way to change or
 
 hello@ignyteyoga.com
 12021 Dallas Parkway Suite #300, Frisco, Texas 75034
-469.536.2540
+254-744-9139
 
 ## Images on the page
 

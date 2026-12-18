@@ -8,7 +8,7 @@ hot Off the mat
 
 hello@ignyteyoga.com
 12021 Dallas Parkway Suite #300, Frisco, Texas 75034
-469.536.2540
+254-744-9139
 
 ## Images on the page
 

@@ -40,7 +40,7 @@ At Ignyte Yoga, we celebrate all levels and interests so try out different thing
 
 hello@ignyteyoga.com
 12021 Dallas Parkway Suite #300, Frisco, Texas 75034
-469.536.2540
+254-744-9139
 
 ## Images on the page
 
