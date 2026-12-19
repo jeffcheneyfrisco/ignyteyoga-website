@@ -22,7 +22,7 @@ Space is limited so please reserve your spot in advance! But please be mindful a
 
 hello@ignyteyoga.com
 12021 Dallas Parkway Suite #300, Frisco, Texas 75034
-469.536.2540
+254-744-9139
 
 ## Images on the page
 

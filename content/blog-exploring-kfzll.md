@@ -14,7 +14,7 @@ Be clear, be confident and don’t overthink it. The beauty of your story is tha
 
 hello@ignyteyoga.com
 12021 Dallas Parkway Suite #300, Frisco, Texas 75034
-469.536.2540
+254-744-9139
 
 ## Images on the page
 

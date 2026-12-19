@@ -693,6 +693,27 @@ button.btn,
   padding-top: 0.45rem;
 }
 
+.avatar-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 280px;
+  background: var(--line);
+}
+
+.avatar-placeholder span {
+  display: grid;
+  place-items: center;
+  width: 7.25rem;
+  height: 7.25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
 .teacher-bio {
   font-weight: 400;
   margin: 0.35rem 0 0;
@@ -1556,6 +1577,7 @@ blockquote footer {
   .card img,
   .gallery img,
   .team-grid img,
+  .avatar-placeholder,
   .photo-row img {
     width: 100%;
     height: 240px;
