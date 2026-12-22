@@ -17,15 +17,22 @@
 Ignyte Yoga uses radiant infrared heat panels (typically around 85–90°F depending on class format) rather than forced hot air, warming the body directly for flexibility, recovery, and an approachable all-levels experience.
 
 ## Class Lineup
-- **FLO** (60 min, heated): Slow-paced vinyasa flow focusing on breath and longer holds. https://ignyteyoga.com/classes/flo/
-- **POWERFLO** (60 min, ~90°F infrared): Dynamic power vinyasa flow. https://ignyteyoga.com/classes/powerflo/
-- **POWERGRO90** (90 min, 88–90°F): Intermediate-to-advanced vinyasa with Julia. https://ignyteyoga.com/classes/powergro90/
-- **FYREFLO** (60 min, all levels): LYT Yoga-inspired functional movement, core, and mobility. https://ignyteyoga.com/classes/fyreflo/
-- **IGNYTESCULPT** (60 min, ~90°F): Signature fusion of yoga, strength, cardio, and core. https://ignyteyoga.com/classes/ignyte-sculpt/
-- **HOTHIIT & HOTHIIT45** (60 min / 45 min, ~90°F infrared): High-intensity intervals, strength, and core. https://ignyteyoga.com/classes/hothiit/
-- **HOT MAT PILATES** (60 min, heated): Mat Pilates focused on core, endurance, and control. https://ignyteyoga.com/classes/hot-mat-pilates/
-- **STRENGTH, STRENGTH45 & STRENGTH AND MOBILITY** (45–60 min, infrared / 85–89°F): Strength circuits and mobility training. https://ignyteyoga.com/classes/strength/
-- **DEEP SURRENDER & DEEP SURRENDER45** (60 min / 45 min): Restorative yoga with long holds and breathwork. https://ignyteyoga.com/classes/deep-surrender/
+Branded class names match the Mindbody schedule; plain-English styles are listed alongside.
+- **FLO**: infrared slow flow vinyasa yoga (60 min, about 90°F infrared). Slower pace, longer holds, steady breath. https://ignyteyoga.com/classes/flo/
+- **POWERFLO**: heated power vinyasa yoga (60 min, about 90°F infrared). https://ignyteyoga.com/classes/powerflo/
+- **POWERGRO90**: 90-minute intermediate heated vinyasa with Julia (88–90°F infrared; intermediate to advanced, all levels welcome). https://ignyteyoga.com/classes/powergro90/
+- **FYREFLO**: LYT Yoga-inspired core, posture, and mobility vinyasa (all levels). https://ignyteyoga.com/classes/fyreflo/
+- **IGNYTESCULPT**: heated yoga sculpt (60 min, about 90°F infrared). Fusion of yoga, strength, cardio, and core with light-to-moderate weights. https://ignyteyoga.com/classes/ignyte-sculpt/
+- **HOTHIIT**: heated infrared HIIT workout (60 min, 90°F infrared). https://ignyteyoga.com/classes/hothiit/
+- **HOTHIIT45**: 45-minute express version of HOTHIIT (90°F infrared). https://ignyteyoga.com/classes/hothiit45/
+- **HOT MAT PILATES**: hot mat Pilates (60 min, heated room). Low-impact, core, endurance, control. https://ignyteyoga.com/classes/hot-mat-pilates/
+- **STRENGTH**: heated infrared strength training (60 min, circuit lifting with heavier weights). https://ignyteyoga.com/classes/strength/
+- **STRENGTH45 TOTAL BODY**: 45-minute express full-body heated strength (infrared-heated studio). https://ignyteyoga.com/classes/strength45-total-body/
+- **STRENGTH45 UPPER BODY**: 45-minute express upper-body and core heated strength (infrared heat). https://ignyteyoga.com/classes/strength45-upper-body/
+- **STRENGTH AND MOBILITY**: heated strength, mobility, and stretch (60 min, gently heated to about 85–89°F). https://ignyteyoga.com/classes/strength-and-mobility/
+- **DEEP SURRENDER**: restorative and deep stretch yoga (60 min, long holds, hands-on support). https://ignyteyoga.com/classes/deep-surrender/
+- **DEEP SURRENDER45**: 45-minute express version of DEEP SURRENDER. https://ignyteyoga.com/classes/deep-surrender45/
+- All classes: https://ignyteyoga.com/classes/
 
 ## Pricing & Intro Offer
 - **Special Intro Month (New Clients):** $110 for 30 days unlimited (through Dec 31, 2026; regular 1-month no contract is $190). https://ignyteyoga.com/special-intro/

@@ -1634,3 +1634,34 @@ blockquote footer {
     padding-bottom: 4.6rem;
   }
 }
+
+/* Plain-English class style labels and class details (SEO Wave 1). */
+.class-plain {
+  font-weight: 600;
+}
+.hero .class-plain {
+  margin-top: 0.6rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+.class-block .class-plain {
+  margin: 0.2rem 0 0.8rem;
+}
+.class-facts-wrap {
+  margin: 0 0 1.6rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.class-facts-wrap h3 {
+  margin-top: 0;
+}
+.class-facts {
+  margin: 0;
+}
+.class-facts dt {
+  font-weight: 600;
+  margin-top: 0.7rem;
+}
+.class-facts dd {
+  margin: 0.15rem 0 0;
+}
