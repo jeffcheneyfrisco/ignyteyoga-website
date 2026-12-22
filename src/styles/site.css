@@ -1652,7 +1652,7 @@ blockquote footer {
   border: 1px solid var(--line);
   text-align: left;
 }
-.class-facts-wrap h3 {
+.class-facts-wrap h2 {
   margin-top: 0;
 }
 .class-facts {
