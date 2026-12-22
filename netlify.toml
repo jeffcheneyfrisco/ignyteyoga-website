@@ -598,132 +598,16 @@
 [[redirects]]
   from = "/hot-flow/"
   to = "/classes/flo/"
-  status = 301
-  force = true
 
-# Flow was the interim name. The class is Flo.
+# Texas Big Star promo expired May 31, 2023.
 [[redirects]]
-  from = "/classes/flow"
-  to = "/classes/flo/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/classes/flow/"
-  to = "/classes/flo/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/flow"
-  to = "/classes/flo/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/flow/"
-  to = "/classes/flo/"
-  status = 301
-  force = true
-
-# PowerHIIT45 is no longer offered.
-[[redirects]]
-  from = "/classes/powerhiit45"
-  to = "/classes/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/classes/powerhiit45/"
-  to = "/classes/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/powerhiit45"
-  to = "/classes/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/powerhiit45/"
-  to = "/classes/"
-  status = 301
-  force = true
-
-# Did You Know duplicated Private Events.
-[[redirects]]
-  from = "/did-you-know"
-  to = "/private-events/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/did-you-know/"
-  to = "/private-events/"
-  status = 301
-  force = true
-
-# Christie's bio page is unpublished until every teacher bio is ready.
-[[redirects]]
-  from = "/instructorschristiecheney"
-  to = "/ourteam/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/instructorschristiecheney/"
-  to = "/ourteam/"
-  status = 301
-  force = true
-
-# STRENGTH45 | LOWER BODY is retired. Upper Body and Total Body stay.
-[[redirects]]
-  from = "/classes/strength45-lower-body"
-  to = "/classes/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/classes/strength45-lower-body/"
-  to = "/classes/"
-  status = 301
-  force = true
-
-# STRENGTH AND FLO is retired. The 60-minute class is STRENGTH.
-[[redirects]]
-  from = "/classes/strength-and-flo"
-  to = "/classes/strength/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/classes/strength-and-flo/"
-  to = "/classes/strength/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/strength-and-flo"
-  to = "/classes/strength/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/strength-and-flo/"
-  to = "/classes/strength/"
-  status = 301
-  force = true
-
-# The 2026 sale page is retired. The Special Intro Month lives at /special-intro/.
-[[redirects]]
-  from = "/black-friday"
+  from = "/texasbigstar"
   to = "/special-intro/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/black-friday/"
+  from = "/texasbigstar/"
   to = "/special-intro/"
   status = 301
   force = true

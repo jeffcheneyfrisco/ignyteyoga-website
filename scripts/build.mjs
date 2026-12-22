@@ -9,7 +9,7 @@ const srcDir = path.join(root, "src");
 const pagesDir = path.join(srcDir, "pages");
 const distDir = path.join(root, "dist");
 const siteOrigin = "https://ignyteyoga.com";
-const address = "12021 Dallas Pkwy, Suite 300, Frisco, TX 75034";
+const streetAddress = "12021 Dallas Pkwy, Suite 300";
 
 const imageCache = new Map();
 
@@ -234,12 +234,29 @@ function localBusinessScript(canonical) {
     "@context": "https://schema.org",
     "@type": ["ExerciseGym", "LocalBusiness"],
     name: "Ignyte Yoga",
+    description: "Family-owned infrared hot yoga studio in Frisco, TX offering heated flow, power vinyasa, sculpt, hot mat Pilates, strength, and restorative classes for all levels.",
     url: canonical,
     telephone: "+1-254-744-9139",
     email: "hello@ignyteyoga.com",
+    priceRange: "$",
+    sameAs: [
+      "https://www.instagram.com/ignyteyoga/",
+      "https://www.facebook.com/ignyteyoga",
+      "https://www.tiktok.com/@ignyteyoga",
+      "https://www.mindbodyonline.com/explore/locations/hot-body-yoga",
+      "https://classpass.com/studios/ignyte-yoga-frisco",
+    ],
+    areaServed: [
+      "Frisco, TX",
+      "Prosper, TX",
+      "Celina, TX",
+      "Plano, TX",
+      "Little Elm, TX",
+      "Collin County, TX",
+    ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: address,
+      streetAddress,
       addressLocality: "Frisco",
       addressRegion: "TX",
       postalCode: "75034",
@@ -256,6 +273,27 @@ function localBusinessScript(canonical) {
       opens: "06:00",
       closes: "20:00",
     },
+  };
+  return element("script", { type: "application/ld+json" }, [{ nodeName: "#text", value: JSON.stringify(data) }]);
+}
+
+function breadcrumbScript(canonical, title) {
+  const url = new URL(canonical);
+  if (url.pathname === "/") return null;
+  const pageLabel = title.split("|")[0].trim() || url.pathname;
+  const items = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+  ];
+  if (url.pathname.startsWith("/classes/") && url.pathname !== "/classes/") {
+    items.push({ "@type": "ListItem", position: 2, name: "Classes", item: `${siteOrigin}/classes/` });
+    items.push({ "@type": "ListItem", position: 3, name: pageLabel, item: canonical });
+  } else {
+    items.push({ "@type": "ListItem", position: 2, name: pageLabel, item: canonical });
+  }
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items,
   };
   return element("script", { type: "application/ld+json" }, [{ nodeName: "#text", value: JSON.stringify(data) }]);
 }
@@ -334,8 +372,14 @@ async function buildPage(file, headerHtml, footerHtml, css) {
   const logo = findAll(header, "img")[0];
   const logoSrc = attr(logo, "src");
   const shareImage = logoSrc ? new URL(logoSrc, siteOrigin).href : "";
-  const hasLocalBusiness = jsonLd.some((script) => textOf(script).includes("LocalBusiness"));
-  const structuredData = hasLocalBusiness ? jsonLd : [localBusinessScript(canonical), ...jsonLd];
+  const hasLocalBusiness = jsonLd.some((script) => textOf(script).includes("ExerciseGym") && textOf(script).includes("PostalAddress"));
+  const hasBreadcrumb = jsonLd.some((script) => textOf(script).includes("BreadcrumbList"));
+  const breadcrumb = !hasBreadcrumb && !robots.includes("noindex") ? breadcrumbScript(canonical, title) : null;
+  const structuredData = [
+    ...(hasLocalBusiness ? [] : [localBusinessScript(canonical)]),
+    ...jsonLd,
+    ...(breadcrumb ? [breadcrumb] : []),
+  ];
 
   const headNodes = [
     element("meta", { charset: "utf-8" }),
@@ -353,6 +397,10 @@ async function buildPage(file, headerHtml, footerHtml, css) {
     element("meta", { property: "og:type", content: "website" }),
     element("meta", { property: "og:site_name", content: "Ignyte Yoga" }),
     ...(shareImage ? [element("meta", { property: "og:image", content: shareImage })] : []),
+    element("meta", { name: "twitter:card", content: "summary_large_image" }),
+    element("meta", { name: "twitter:title", content: title }),
+    element("meta", { name: "twitter:description", content: description }),
+    ...(shareImage ? [element("meta", { name: "twitter:image", content: shareImage })] : []),
     element("link", { rel: "icon", href: "/favicon.ico" }),
     element("link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" }),
     element("link", { rel: "manifest", href: "/site.webmanifest" }),
@@ -478,6 +526,7 @@ async function main() {
 
   await writeFile(path.join(distDir, "sitemap.xml"), sitemapXml(pages));
   await writeFile(path.join(distDir, "robots.txt"), robotsTxt());
+  await copyFile(path.join(srcDir, "llms.txt"), path.join(distDir, "llms.txt"));
   console.log(`pages ${pages.length}, images ${imageCache.size}`);
 }
 
