@@ -863,3 +863,36 @@ test("Mindbody booking links from the proxied schedule go to Mindbody", async ()
   assert.equal(mindbodyRedirectUrl("https://ignyteyoga.com/schedule/"), null);
   assert.equal(new URL(mindbodyRedirectUrl("https://ignyteyoga.com/book/x?next=https://evil.example")).origin, "https://go.mindbodyonline.com");
 });
+
+test("SEO Wave 1: titles, twitter cards, schema, llms.txt, and texasbigstar redirect", () => {
+  const home = readFileSync("dist/index.html", "utf8");
+  const newHere = readFileSync("dist/new-here/index.html", "utf8");
+  const rates = readFileSync("dist/rates/index.html", "utf8");
+  const intro = readFileSync("dist/special-intro/index.html", "utf8");
+  const schedule = readFileSync("dist/schedule/index.html", "utf8");
+  const fyreflo = readFileSync("dist/classes/fyreflo/index.html", "utf8");
+  const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+  const netlify = readFileSync("netlify.toml", "utf8");
+
+  assert.match(home, /<title>Infrared Hot Yoga in Frisco, TX \| Ignyte Yoga<\/title>/);
+  assert.match(home, /"streetAddress": "12021 Dallas Pkwy, Suite 300"/);
+  assert.doesNotMatch(home, /"streetAddress": "12021 Dallas Pkwy, Suite 300, Frisco, TX 75034"/);
+  assert.match(home, /"sameAs":/);
+  assert.match(home, /"areaServed":/);
+  assert.match(home, /name="twitter:card" content="summary_large_image"/);
+  assert.match(home, /Rated 5\.0 stars on Mindbody/);
+
+  assert.match(newHere, /<title>Beginner Hot Yoga in Frisco \| New Here\? \| Ignyte Yoga<\/title>/);
+  assert.match(newHere, /"@type":"FAQPage"/);
+  assert.match(newHere, /"@type":"BreadcrumbList"/);
+
+  assert.match(rates, /"@type":"OfferCatalog"/);
+  assert.match(intro, /"@type":"Offer"/);
+  assert.match(schedule, /Class formats and infrared heat guide/);
+  assert.match(fyreflo, /the LYT Yoga Method website/);
+
+  assert.equal(existsSync("dist/llms.txt"), true);
+  assert.match(readFileSync("dist/llms.txt", "utf8"), /Ignyte Yoga/);
+  assert.doesNotMatch(sitemap, /texasbigstar/);
+  assert.match(netlify, /from = "\/texasbigstar\/"\n  to = "\/special-intro\/"\n  status = 301\n  force = true/);
+});

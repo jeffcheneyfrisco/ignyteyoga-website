@@ -73,8 +73,8 @@ for (const file of files) {
   const label = path.relative(dist, file);
 
   if (!title) fail(`${label} is missing a title`);
-  else if (title.length > 60 || !title.endsWith(" | Hot Yoga Frisco | Ignyte Yoga")) {
-    fail(`${label} title must be "Page | Hot Yoga Frisco | Ignyte Yoga" and <= 60 characters (${title.length}: ${title})`);
+  else if (title.length > 60 || !/Frisco/.test(title) || !title.endsWith(" | Ignyte Yoga")) {
+    fail(`${label} title must include Frisco, end with " | Ignyte Yoga", and be <= 60 characters (${title.length}: ${title})`);
   }
   for (const script of findAll(document, "script")) {
     const type = attr(script, "type");
