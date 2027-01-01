@@ -475,21 +475,6 @@ button.btn,
   margin: 0.15rem 0;
 }
 
-.intro-banner {
-  background: var(--accent);
-  border-bottom-color: var(--ink);
-}
-
-.intro-banner .btn {
-  background: white;
-  color: var(--accent) !important;
-}
-
-.intro-banner .btn:hover {
-  background: var(--ink);
-  color: white !important;
-}
-
 .intro-noscript {
   max-width: var(--content);
   margin: 0.35rem auto 0;

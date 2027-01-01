@@ -636,30 +636,22 @@ test("static build and SEO check", () => {
   assert.equal(existsSync("src/promos.mjs"), false);
   assert.equal(existsSync("src/partials/black-friday-banner.html"), false);
   assert.equal(existsSync("src/pages/black-friday.html"), false);
-  assert.match(home, /class="gift-banner intro-banner"/);
-  assert.match(home, /Special Intro Month \$110 · New clients · Through Dec 31/);
-  assert.match(home, /data-show-until="2027-01-01T00:00:00-06:00"/);
-  assert.match(home, /href="\/special-intro\/#special-intro-month">Shop the Special Intro Month<\/a>/);
-  assert.match(home, /src="\/scripts\/intro\.js"/);
+  assert.doesNotMatch(home, /intro-banner|\$110|intro month|\/special-intro\/|\/scripts\/intro\.js/i);
   assert.doesNotMatch(home, /data-show-until="2026-12-01T00:00:00-06:00"/);
-  const bannerAt = home.indexOf('class="gift-banner intro-banner"');
   const holidayAt = home.indexOf('aria-label="Holiday gift cards"');
-  assert.ok(headerAt < bannerAt && bannerAt < holidayAt && holidayAt < heroAt);
+  assert.ok(headerAt < holidayAt && holidayAt < heroAt);
 
   assert.equal(existsSync("dist/black-friday/index.html"), false);
   assert.equal(existsSync("dist/special-intro/index.html"), true);
   const intro = readFileSync("dist/special-intro/index.html", "utf8");
-  assert.match(intro, /<title>Special Intro Month \| Hot Yoga Frisco \| Ignyte Yoga<\/title>/);
-  assert.match(intro, /<h1>Special Intro Month<\/h1>/);
-  assert.match(intro, /\$110 for 30 days unlimited, for new clients\. Save \$80 versus the regular \$190 month-to-month\. Through Thu Dec 31, 2026\./);
-  assert.match(intro, /Grab yours in the Mindbody app or at the front desk\./);
-  assert.match(intro, /This offer has ended\./);
+  assert.match(intro, /<title>Special Intro Month Has Ended \| Frisco \| Ignyte Yoga<\/title>/);
+  assert.match(intro, /<h1>The Special Intro Month has ended — see current rates<\/h1>/);
+  assert.match(intro, /<meta name="robots" content="noindex,follow">/);
+  assert.doesNotMatch(intro, /\$110|"@type"\s*:\s*"Offer"|data-promo|\/scripts\/intro\.js|validThrough/);
   assert.match(intro, /href="\/rates\/">See current rates<\/a>/);
+  assert.match(intro, /href="\/schedule\/">View the class schedule<\/a>/);
   assert.match(intro, /href="\/">Back to the home page<\/a>/);
   assert.match(intro, /id="special-intro-month"/);
-  assert.match(intro, /<p class="intro-price">\$110<\/p>/);
-  assert.match(intro, /\$110 for 30 days unlimited \(save \$80 vs \$190 month-to-month\)\. Through Thu Dec 31, 2026\./);
-  assert.match(intro, /data-show-until="2027-01-01T00:00:00-06:00"/);
   assert.doesNotMatch(intro, /<p class="intro-price">\$90<\/p>/);
   assert.match(rates, /Monthly: \$90 \(3-month commitment\)/);
   assert.match(rates, /6 months of classes: \$875/);
@@ -669,16 +661,15 @@ test("static build and SEO check", () => {
   assert.match(rates, /1 month: \$109/);
   assert.match(rates, /10 class pack: \$120/);
   assert.match(rates, /20 class pack: \$225/);
-  const pricing = "https://go.mindbodyonline.com/book/app/pricing/bus_11Lfu6UU5eS1EiQoY";
-  assert.match(intro, new RegExp(`href="${pricing}/po_11Lfu6UU5eS1EZJkS" target="_blank" rel="noopener"`));
+  assert.doesNotMatch(intro, /po_11Lfu6UU5eS1EZJkS/);
   for (const id of ["po_11Lfu6UU5eS1EZJmT", "po_11Lfu6UU5eS1EZJnU", "po_11Lfu6UU5eS1EZJoV", "po_11Lfu6UU5eS1EZJpW"]) {
     assert.doesNotMatch(intro, new RegExp(id));
   }
   assert.equal(existsSync("dist/scripts/black-friday.js"), false);
-  assert.equal(existsSync("dist/scripts/intro.js"), true);
+  assert.equal(existsSync("dist/scripts/intro.js"), false);
   assert.equal(existsSync("dist/scripts/promo-windows.js"), true);
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
-  assert.match(sitemap, /<loc>https:\/\/ignyteyoga\.com\/special-intro\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/ignyteyoga\.com\/special-intro\/<\/loc>/);
   assert.doesNotMatch(sitemap, /black-friday/);
   assert.match(netlify, /from = "\/black-friday\/"\n  to = "\/special-intro\/"\n  status = 301\n  force = true/);
   assert.doesNotMatch(rates, /black-friday|Black Friday|\$799|\$1,500/);
@@ -887,12 +878,13 @@ test("SEO Wave 1: titles, twitter cards, schema, llms.txt, and texasbigstar redi
   assert.match(newHere, /"@type":"BreadcrumbList"/);
 
   assert.match(rates, /"@type":"OfferCatalog"/);
-  assert.match(intro, /"@type":"Offer"/);
+  assert.doesNotMatch(intro, /"@type":"Offer"/);
+  assert.doesNotMatch(readFileSync("dist/llms.txt", "utf8"), /\$110|intro month|special-intro/i);
   assert.match(schedule, /Class formats and infrared heat guide/);
   assert.match(fyreflo, /the LYT Yoga Method website/);
 
   assert.equal(existsSync("dist/llms.txt"), true);
   assert.match(readFileSync("dist/llms.txt", "utf8"), /Ignyte Yoga/);
   assert.doesNotMatch(sitemap, /texasbigstar/);
-  assert.match(netlify, /from = "\/texasbigstar\/"\n  to = "\/special-intro\/"\n  status = 301\n  force = true/);
+  assert.match(netlify, /from = "\/texasbigstar\/"\n  to = "\/rates\/"\n  status = 301\n  force = true/);
 });

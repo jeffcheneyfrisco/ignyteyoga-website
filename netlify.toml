@@ -731,12 +731,12 @@
 # Texas Big Star promo expired May 31, 2023.
 [[redirects]]
   from = "/texasbigstar"
-  to = "/special-intro/"
+  to = "/rates/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/texasbigstar/"
-  to = "/special-intro/"
+  to = "/rates/"
   status = 301
   force = true
